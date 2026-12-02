@@ -11,13 +11,13 @@
 
 // Layers
 
-#define Base       0
-#define Nav        1
-#define Symbols    2
-#define Functions  3
-#define Gaming     4
-#define Mouse      5
-#define System     6
+#define Base    0
+#define Nav     1
+#define Sym     2
+#define Func    3
+#define Gaming  4
+#define Mouse   5
+#define System  6
 
 / {
     macros {
@@ -67,18 +67,18 @@
         compatible = "zmk,keymap";
 
         base {
-            display-name = "Base";
+            display-name = "base";
             bindings = <
-                &kp ESC    &kp N1  &kp N2  &kp N3     &kp N4        &kp N5                                         &kp N6        &kp N7     &kp N8     &kp N9   &kp N0    &kp LG(ESC)
-                &kp TAB    &kp Q   &kp W   &kp E      &kp R         &kp T                                          &kp Y         &kp U      &kp I      &kp O    &kp P     &kp LC(TAB)
-                &kp LSHFT  &kp A   &kp S   &kp D      &kp F         &kp G                                          &kp H         &kp J      &kp K      &kp L    &kp SEMI  &kp C_PLAY_PAUSE
-                &kp LCTRL  &kp Z   &kp X   &kp C      &kp V         &kp B        &kp LG(LS(F))      &kp LG(SPACE)  &kp N         &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp DEL
-                                           &kp LMETA  &tm LALT ESC  &mo Symbols  &tm LSHFT SPACE    &em LCTRL RET  &lh Nav BSPC  &kp RMETA  &mo Nav
+                &kp ESC    &kp N1  &kp N2  &kp N3     &kp N4        &kp N5                                     &kp N6        &kp N7     &kp N8     &kp N9   &kp N0    &kp LG(ESC)
+                &kp TAB    &kp Q   &kp W   &kp E      &kp R         &kp T                                      &kp Y         &kp U      &kp I      &kp O    &kp P     &kp LC(TAB)
+                &kp LSHFT  &kp A   &kp S   &kp D      &kp F         &kp G                                      &kp H         &kp J      &kp K      &kp L    &kp SEMI  &kp C_PLAY_PAUSE
+                &kp LCTRL  &kp Z   &kp X   &kp C      &kp V         &kp B    &kp LG(LS(F))      &kp LG(SPACE)  &kp N         &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp DEL
+                                           &kp LMETA  &tm LALT ESC  &mo Sym  &tm LSHFT SPACE    &em LCTRL RET  &lh Nav BSPC  &kp RMETA  &mo Nav
             >;
         };
 
         navigation {
-            display-name = "Nav";
+            display-name = "nav";
             bindings = <
                 &trans         &kp LG(N1)      &kp LG(N2)       &kp LG(N3)      &kp LG(N4)      &kp LG(N5)                        &kp LG(N6)      &kp LG(N7)      &kp LG(N8)      &kp LG(N9)      &kp LG(N0)      &trans
                 &trans         &kp LG(LS(N1))  &kp LG(LS(N2))   &kp LG(LS(N3))  &kp LG(LS(N4))  &kp LG(LS(N5))                    &kp LG(LS(N6))  &kp LG(LS(N7))  &kp LG(LS(N8))  &kp LG(LS(N9))  &kp LG(LS(N0))  &trans
@@ -89,7 +89,7 @@
         };
 
         symbols {
-            display-name = "Symbols";
+            display-name = "sym";
             bindings = <
                 &trans  &trans    &trans      &trans     &trans     &trans                       &trans     &trans    &trans    &trans    &trans         &trans
                 &trans  &kp EXCL  &kp AT      &kp HASH   &kp DLLR   &kp PRCNT                    &kp CARET  &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR       &trans
@@ -100,7 +100,7 @@
         };
 
         functions {
-            display-name = "Functions";
+            display-name = "func";
             bindings = <
                 &trans  &kp F1  &kp F2   &kp F3   &kp F4  &kp F5                       &kp F6      &kp F7     &kp F8     &kp F9  &kp F10    &trans
                 &trans  &trans  &kp F11  &kp F12  &trans  &trans                       &trans      &trans     &trans     &trans  &trans     &trans
@@ -111,7 +111,7 @@
         };
 
         gaming {
-            display-name = "Gaming";
+            display-name = "game";
             bindings = <
                 &kp ESC    &kp N1     &kp N2  &kp N3   &kp N4  &kp N5                           &none         &none         &none  &none  &none  &none
                 &none      &kp Q      &none   &kp W    &kp E   &kp R                            &none         &none         &none  &none  &none  &none
@@ -122,7 +122,7 @@
         };
 
         mouse {
-            display-name = "Mouse";
+            display-name = "mouse";
             bindings = <
                 &kp ESC  &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
                 &none    &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
@@ -133,7 +133,7 @@
         };
 
         system {
-            display-name = "System";
+            display-name = "system";
             bindings = <
                 &studio_unlock  &none  &none  &none  &none        &bt BT_CLR                          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none
                 &none           &none  &none  &none  &none        &none                               &none         &none         &none         &none         &none         &none
@@ -148,8 +148,8 @@
         compatible = "zmk,conditional-layers";
 
         functions {
-            if-layers = <Nav Symbols>;
-            then-layer = <Functions>;
+            if-layers = <Nav Sym>;
+            then-layer = <Func>;
         };
     };
 };
