@@ -15,8 +15,8 @@
 #define Nav        1
 #define Symbols    2
 #define Functions  3
-#define Mouse      4
-#define Gaming     5
+#define Gaming     4
+#define Mouse      5
 #define System     6
 
 / {
@@ -110,17 +110,6 @@
             >;
         };
 
-        Mouse {
-            display-name = "Mouse";
-            bindings = <
-                &kp ESC  &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
-                &none    &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
-                &none    &none  &none  &none  &none        &none                         &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &none  &none
-                &none    &none  &none  &none  &none        &none  &none       &none      &none           &msc SCRL_DOWN  &msc SCRL_UP  &none            &none  &none
-                                       &none  &to Gaming   &none  &to Base    &mkp LCLK  &mkp RCLK       &mkp MCLK       &none
-            >;
-        };
-
         Gaming {
             display-name = "Gaming";
             bindings = <
@@ -129,6 +118,17 @@
                 &kp LCTRL  &kp LSHFT  &kp A   &kp S    &kp D   &none                            &none         &none         &none  &none  &none  &none
                 &kp G      &kp N6     &kp N7  &kp N8   &kp N9  &kp N0  &kp B        &to System  &kp C_VOL_DN  &kp C_VOL_UP  &none  &none  &none  &none
                                               &kp TAB  &kp M   &kp Z   &kp SPACE    &to Base    &none         &to Mouse     &none
+            >;
+        };
+
+        Mouse {
+            display-name = "Mouse";
+            bindings = <
+                &kp ESC  &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
+                &none    &none  &none  &none  &none        &none                         &none           &none           &none         &none            &none  &none
+                &none    &none  &none  &none  &none        &none                         &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &none  &none
+                &none    &none  &none  &none  &none        &none  &none       &none      &none           &msc SCRL_DOWN  &msc SCRL_UP  &none            &none  &none
+                                       &none  &to Gaming   &none  &to Base    &mkp LCLK  &mkp RCLK       &mkp MCLK       &none
             >;
         };
 
