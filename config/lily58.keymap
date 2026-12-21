@@ -195,12 +195,12 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
-        functions {
+        Win_functions {
             if-layers = <Win_Nav Win_Sym>;
             then-layer = <Win_Func>;
         };
 
-        functions {
+        Mac_functions {
             if-layers = <Mac_Nav Mac_Sym>;
             then-layer = <Mac_Func>;
         };        
