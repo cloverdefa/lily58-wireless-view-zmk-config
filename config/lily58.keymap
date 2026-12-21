@@ -25,6 +25,32 @@
 
 / {
     macros {
+        gh: ghostty {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <15>;
+            tap-ms = <20>;
+            bindings =
+                <&macro_press>,
+                <&kp LCMD>,
+
+                <&macro_tap>,
+                <&kp SPACE>,
+
+                <&macro_release>,
+                <&kp LCMD>,
+                <&macro_wait_time 100>,
+                <&macro_tap>,
+                <&kp G>,
+                <&kp H>,
+                <&kp O>,
+                <&kp S>,
+                <&kp T>,
+                <&kp T>,
+                <&kp Y>,
+                <&kp ENTER>;
+        };
+      
         tmx: tmux_prefix {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -70,8 +96,8 @@
     keymap {
         compatible = "zmk,keymap";
 
-        Windows_base {
-            display-name = "Win_base";
+        Win_base {
+            display-name = "Windows";
             bindings = <
                 &kp ESC    &kp N1  &kp N2  &kp N3     &kp N4        &kp N5                                         &kp N6            &kp N7     &kp N8     &kp N9   &kp N0    &kp LG(ESC)
                 &kp TAB    &kp Q   &kp W   &kp E      &kp R         &kp T                                          &kp Y             &kp U      &kp I      &kp O    &kp P     &kp LC(TAB)
@@ -82,7 +108,7 @@
         };
 
         Win_navigation {
-            display-name = "Win_nav";
+            display-name = "WinNav";
             bindings = <
                 &trans         &kp LG(N1)      &kp LG(N2)       &kp LG(N3)      &kp LG(N4)      &kp LG(N5)                                    &kp LG(N6)      &kp LG(N7)      &kp LG(N8)      &kp LG(N9)      &kp LG(N0)      &trans
                 &trans         &kp LG(LS(N1))  &kp LG(LS(N2))   &kp LG(LS(N3))  &kp LG(LS(N4))  &kp LG(LS(N5))                                &kp LG(LS(N6))  &kp LG(LS(N7))  &kp LG(LS(N8))  &kp LG(LS(N9))  &kp LG(LS(N0))  &trans
@@ -93,7 +119,7 @@
         };
 
         Win_symbols {
-            display-name = "Win_sym";
+            display-name = "WinSym";
             bindings = <
                 &trans  &trans    &trans      &trans     &trans     &trans                       &trans     &trans    &trans    &trans    &trans         &trans
                 &trans  &kp EXCL  &kp AT      &kp HASH   &kp DLLR   &kp PRCNT                    &kp CARET  &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR       &trans
@@ -104,7 +130,7 @@
         };
 
         Win_functions {
-            display-name = "Win_func";
+            display-name = "WinFunc";
             bindings = <
                 &trans  &kp F1  &kp F2   &kp F3   &kp F4     &kp F5                       &kp F6      &kp F7     &kp F8     &kp F9  &kp F10    &trans
                 &trans  &trans  &kp F11  &kp F12  &trans     &trans                       &trans      &trans     &trans     &trans  &trans     &trans
@@ -115,7 +141,7 @@
         };
 
         Macos_base {
-            display-name = "Mac_base";
+            display-name = "MacOS";
             bindings = <
                 &kp ESC    &kp N1  &kp N2  &kp N3     &kp N4        &kp N5                                         &kp N6            &kp N7     &kp N8     &kp N9   &kp N0    &kp LG(ESC)
                 &kp TAB    &kp Q   &kp W   &kp E      &kp R         &kp T                                          &kp Y             &kp U      &kp I      &kp O    &kp P     &kp LC(TAB)
@@ -126,18 +152,18 @@
         };
 
         Mac_navigation {
-            display-name = "Mac_nav";
+            display-name = "MacNav";
             bindings = <
-                &trans         &kp LG(N1)      &kp LG(N2)       &kp LG(N3)      &kp LG(N4)      &kp LG(N5)                                    &kp LG(N6)      &kp LG(N7)      &kp LG(N8)      &kp LG(N9)      &kp LG(N0)      &trans
-                &trans         &kp LG(LS(N1))  &kp LG(LS(N2))   &kp LG(LS(N3))  &kp LG(LS(N4))  &kp LG(LS(N5))                                &kp LG(LS(N6))  &kp LG(LS(N7))  &kp LG(LS(N8))  &kp LG(LS(N9))  &kp LG(LS(N0))  &trans
-                &kp LA(PSCRN)  &kp PSCRN       &kp LG(I)        &kp LG(F)       &kp HOME        &kp PG_UP                                     &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &kp LG(TAB)     &kp LG(LS(TAB))
-                &trans         &kp LG(RET)     &kp LG(LS(RET))  &kp LG(LA(F))   &kp END         &kp PG_DN       &kp LG(LS(RET))    &tmx LBKT  &kp C_VOL_DN    &kp C_VOL_UP    &kp C_PREV      &kp C_NEXT      &trans          &trans
-                                                                &trans          &trans          &trans          &trans             &trans     &trans          &trans          &trans
+                &trans         &trans              &trans         &trans         &trans    &trans                          &trans        &trans        &trans      &trans      &trans            &trans
+                &trans         &trans              &trans         &trans         &trans    &trans                          &trans        &trans        &trans      &trans      &trans            &trans
+                &kp LA(PSCRN)  &kp LC(LG(LS(N4)))  &kp LC(SPACE)  &kp LC(LG(F))  &kp HOME  &kp PG_UP                       &kp LEFT      &kp DOWN      &kp UP      &kp RIGHT   &kp LG(TAB)       &kp LG(LS(TAB))
+                &trans         &gh                 &kp LC(LA(C))  &kp LG(LA(F))  &kp END   &kp PG_DN  &gh       &tmx LBKT  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_PREV  &kp C_NEXT  &kp C_PLAY_PAUSE  &trans
+                                                   &trans         &trans         &trans    &trans     &trans    &trans     &trans        &trans
             >;
         };
 
         Mac_symbols {
-            display-name = "Mac_sym";
+            display-name = "MacSym";
             bindings = <
                 &trans  &trans    &trans      &trans     &trans     &trans                       &trans     &trans    &trans    &trans    &trans         &trans
                 &trans  &kp EXCL  &kp AT      &kp HASH   &kp DLLR   &kp PRCNT                    &kp CARET  &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR       &trans
